@@ -2,7 +2,25 @@
 
 Store only synthetic or properly sanitized DOCX files here. Never commit real assignments, reports, contracts, client documents, personal information, or raw AI conversations.
 
-Suggested fixture groups:
+## Generate the baseline fixture
+
+From the repository root, with the project virtual environment active:
+
+```powershell
+python tools/create_fixtures.py
+```
+
+This creates:
+
+- `tests/fixtures/arabic_bilingual_baseline.docx`
+
+The document contains mixed Arabic-English paragraphs, Latin-first lines, versions, dates, percentages, punctuation, a hyperlink, a table with a documented intended Arabic reading order, a generated embedded image, header/footer text, and explicit BiDi control characters. The control-character example must not be automatically stripped by a repair tool.
+
+The generator uses only `python-docx` and the Python standard library. It does not use real student documents or personal data. Re-running it recreates the baseline fixture.
+
+## Suggested fixture groups
+
+As the test suite grows, organize additional synthetic files under:
 
 - `mixed-paragraphs/` — Arabic prose containing English terms, acronyms, versions, URLs, and numbers.
 - `headings-lists/` — mixed-language headings and list items.
