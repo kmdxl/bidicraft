@@ -8,7 +8,7 @@ No item below is silently finalized. The project owner approves consequential de
 | DEC-002 | Initial platform and format | Windows + DOCX | Product direction accepted; detailed support matrix open |
 | DEC-003 | UI framework | Python + PySide6 | Candidate only |
 | DEC-004 | DOCX processing strategy | Proposed adapter: Arabic Office Skills for tested paragraph/run/style repair, plus a BidiCraft-owned table-intent and package-preservation layer | Owner approval pending |
-| DEC-005 | Reuse of Arabic Office Skills | Strong candidate based on synthetic Word 2021 spike; use tables=False and a separate intent-aware table layer. Exact local test revision is not recorded; alternative candidate comparison remains open | Owner approval pending |
+| DEC-005 | Reuse of Arabic Office Skills | Preferred candidate based on synthetic Word 2021 spike; tested local commit e39889978ee084d8aaff80aa1265766eb1ce0d51; use tables=False and a separate intent-aware table layer. Alternative Arabic RTL Fixer AI Skill is source-reviewed but not yet runtime-compared | Owner approval pending |
 | DEC-006 | Preview renderer | Word 2021 was used for manual spike verification; Word build and LibreOffice comparison remain open | Open |
 | DEC-007 | Project license | Not selected | Owner approval required |
 | DEC-008 | Distribution | Local Windows application | Packaging method open |
@@ -17,14 +17,14 @@ No item below is silently finalized. The project owner approves consequential de
 | DEC-011 | Processing/privacy model | Local-first; no document upload in MVP | Product direction accepted |
 | DEC-012 | Table-direction semantics | Arabic presence alone must not imply RTL. Use explicit RTL/LTR intent; unknown intent remains review-only | Owner approval required |
 | DEC-013 | Verification and preservation threshold | Require full package/media checks, integrated idempotence, a second renderer, and recorded application versions before release claims | Open |
-| DEC-014 | Third-party version and dependency pinning | Record exact local Arabic Office Skills commit, upstream attribution, and runtime/build dependency licenses before adoption | Open |
+| DEC-014 | Third-party version and dependency pinning | Retain exact local Arabic Office Skills commit e39889978ee084d8aaff80aa1265766eb1ce0d51; compare Arabic RTL Fixer AI Skill at 015b98f5434580ae439db5c30f1864b64085c872; complete upstream attribution and runtime/build dependency license review before adoption | Open |
 | DEC-015 | Automated regression suite | Convert the synthetic spike cases into automated structure/preservation tests and separate renderer checks | Open |
 
 ## Evidence and remaining technical gates
 
-See [Technical spike results](TECHNICAL_SPIKE_RESULTS.md), [integration design](INTEGRATION_DESIGN.md), and [regression test plan](REGRESSION_TEST_PLAN.md).
+See [Technical spike results](TECHNICAL_SPIKE_RESULTS.md), [candidate comparison](CANDIDATE_COMPARISON.md), [integration design](INTEGRATION_DESIGN.md), and [regression test plan](REGRESSION_TEST_PLAN.md).
 
-The current evidence supports a conditional adapter proposal, not a final architecture selection. The local tested checkout SHA is missing, another candidate has not been tested on the same fixture, and full package/media preservation, integrated idempotence, and LibreOffice verification remain incomplete.
+The current evidence supports a conditional adapter proposal, not a final architecture selection. The local tested checkout SHA is missing, the alternative candidate has only been source-reviewed and has not yet been tested on the same fixture, and full package/media preservation, integrated idempotence, and LibreOffice verification remain incomplete.
 
 ## Required technical spikes before implementation
 
