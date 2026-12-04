@@ -62,6 +62,7 @@ The next gates are to record the exact local library checkout, compare another c
 - [Competitor review](docs/COMPETITOR_REVIEW.md) — existing tools and the gap hypothesis.
 - [Technical spike plan](docs/TECHNICAL_SPIKE.md) — experiments required before choosing the implementation.
 - [Technical spike results](docs/TECHNICAL_SPIKE_RESULTS.md) — observed behavior, limitations, and conditional recommendation.
+- [Candidate comparison](docs/CANDIDATE_COMPARISON.md) — source-level comparison of repair engines and the pending runtime test.
 - [Integration design](docs/INTEGRATION_DESIGN.md) — proposed adapter boundary and table-intent policy.
 - [Regression test plan](docs/REGRESSION_TEST_PLAN.md) — required fixture matrix and test exit criteria.
 - [Quality strategy](docs/QA_STRATEGY.md) — test layers and verification language.
