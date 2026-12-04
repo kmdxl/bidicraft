@@ -26,14 +26,14 @@ This is a **conditional recommendation**, not final dependency approval. The loc
 | Target application | Microsoft Word 2021 Desktop |
 | Python DOCX package | python-docx 1.2.0 in C:\bidicraft\.venv |
 | Tested library path | C:\bidicraft-spike\arabic-office-skills\arabic-docx\scripts\arabic_docx.py |
-| Library checkout commit | **Not recorded**; capture before pinning or vendoring |
+| Library checkout commit | e39889978ee084d8aaff80aa1265766eb1ce0d51 |
 | Word build number | Not recorded |
 | LibreOffice verification | Not performed in this spike |
 | Fixture privacy | Synthetic documents; generated locally outside the BidiCraft repository |
 
-The upstream project inspected for source behavior and licensing is [asadeisa/arabic-office-skills](https://github.com/asadeisa/arabic-office-skills). Its [LICENSE](https://github.com/asadeisa/arabic-office-skills/blob/main/LICENSE) identifies the project as MIT-licensed. The upstream README lists Python 3.10+ and python-docx plus pypdfium2 for the DOCX skill; preview rendering uses Microsoft Word or LibreOffice. This upstream license observation does **not** prove which exact revision was present in the local spike checkout, nor does it replace a dependency-license inventory.
+The tested upstream revision is [e39889978ee084d8aaff80aa1265766eb1ce0d51](https://github.com/asadeisa/arabic-office-skills/commit/e39889978ee084d8aaff80aa1265766eb1ce0d51). Its [LICENSE](https://github.com/asadeisa/arabic-office-skills/blob/e39889978ee084d8aaff80aa1265766eb1ce0d51/LICENSE) is MIT. The upstream README lists Python 3.10+ and python-docx plus pypdfium2 for the DOCX skill; preview rendering uses Microsoft Word or LibreOffice. This does not replace a full dependency-license inventory.
 
-For source-behavior cross-checking, the upstream implementation inspected was [arabic_docx.py](https://github.com/asadeisa/arabic-office-skills/blob/main/arabic-docx/scripts/arabic_docx.py). The local checkout identity must be recorded separately before production integration.
+For source-behavior cross-checking, the upstream implementation inspected was [arabic_docx.py](https://github.com/asadeisa/arabic-office-skills/blob/e39889978ee084d8aaff80aa1265766eb1ce0d51/arabic-docx/scripts/arabic_docx.py).
 
 ## Tested cases
 
@@ -83,6 +83,10 @@ The upstream implementation was inspected in addition to the local behavior.
 
 These findings match the observed spike behavior and define the adapter boundary.
 
+## Alternative candidate source review
+
+A source-level comparison against [Arabic RTL Fixer AI Skill](https://github.com/ibadwi/arabic-rtl-fixer-ai-skill) was recorded at commit 015b98f5434580ae439db5c30f1864b64085c872. Its MIT license, standard-library implementation, typed JSON findings, separate-output behavior, and upstream media/idempotence tests are useful. However, the inspected repair helper removes listed BiDi controls, does not split mixed-script runs, does not normalize inherited styles or complex-script bold/italic/size slots, and does not set table or section direction. It has not yet been run locally against the same BidiCraft fixture. See [candidate comparison](CANDIDATE_COMPARISON.md).
+
 ## What is proven, and what is not
 
 ### Supported by this spike
@@ -98,14 +102,14 @@ These findings match the observed spike behavior and define the adapter boundary
 
 ### Still open
 
-- Exact local Arabic Office Skills commit/version used in the spike.
+- Run Arabic RTL Fixer AI Skill locally on the same synthetic fixture and compare outputs.
 - A full DOCX package manifest/hash comparison covering every part and relationship.
 - Integrated image/media byte preservation after repair (the repository baseline generator already creates a synthetic image, but that fixture has not yet been run through this exact integrated adapter path).
 - Formal idempotence testing of the complete integrated pipeline.
 - Rendering through LibreOffice and recording exact Word build/version.
 - Malformed, encrypted, very large, macro-enabled, or partially unsupported files.
 - Footnotes, endnotes, comments, text boxes, floating objects, equations, tracked changes, nested tables, and other complex OOXML parts.
-- A side-by-side comparison with the other candidates in the existing technical spike plan.
+- A runtime side-by-side comparison with the source-reviewed alternative.
 - Full third-party dependency-license and packaging review.
 - A machine-readable, intent-aware diagnostic model.
 
