@@ -5,7 +5,7 @@
 
 ## 1. Design decision under consideration
 
-Use Arabic Office Skills as a replaceable repair engine behind a BidiCraft-owned adapter. The adapter, not the library, owns user intent, table-direction decisions, preservation checks, diagnostics normalization, and output-file safety.
+Use Arabic Office Skills at the locally tested commit e39889978ee084d8aaff80aa1265766eb1ce0d51 as a replaceable repair engine behind a BidiCraft-owned adapter, subject to owner approval and the remaining validation gates. The adapter, not the library, owns user intent, table-direction decisions, preservation checks, diagnostics normalization, and output-file safety.
 
 The spike supports this direction for the tested cases, but final dependency selection remains open until the exact tested revision is pinned, an alternative candidate is compared, and package-level tests are complete.
 
@@ -134,7 +134,7 @@ Only expected OOXML properties should change. Any unapproved content or part del
 
 ## 9. Dependency and licensing gate
 
-The upstream Arabic Office Skills repository currently provides an MIT license file. Before integration:
+The tested Arabic Office Skills commit e39889978ee084d8aaff80aa1265766eb1ce0d51 contains an MIT license. Before integration:
 
 - Pin the exact local-tested upstream commit.
 - Record the upstream URL and attribution.
@@ -149,3 +149,4 @@ The upstream Arabic Office Skills repository currently provides an MIT license f
 3. Approve the initial list of automatically repairable properties.
 4. Approve the dependency pin/vendor/fork strategy after the exact tested revision is recorded.
 5. Approve the renderer and verification claims for the first release.
+6. Review the runtime comparison with Arabic RTL Fixer AI Skill in [CANDIDATE_COMPARISON.md](CANDIDATE_COMPARISON.md).
