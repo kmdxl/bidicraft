@@ -2,6 +2,12 @@
 
 **Purpose:** Retire the largest technical risks before selecting the implementation architecture. This is an experiment plan, not an implementation commitment.
 
+## Current evidence snapshot — 2026-12-04
+
+A focused local spike has exercised Arabic Office Skills on synthetic DOCX cases in Microsoft Word 2021. The recorded outcomes and limitations are in [TECHNICAL_SPIKE_RESULTS.md](TECHNICAL_SPIKE_RESULTS.md). A proposed adapter boundary is in [INTEGRATION_DESIGN.md](INTEGRATION_DESIGN.md), and follow-up automation is specified in [REGRESSION_TEST_PLAN.md](REGRESSION_TEST_PLAN.md).
+
+The current recommendation is conditional: use Arabic Office Skills as a candidate for tested paragraph/run/style repair with tables=False, while BidiCraft owns explicit table intent and package-preservation checks. This does not close the spike. The exact local tested checkout SHA, comparison against another candidate, complete package/media preservation, integrated idempotence, and LibreOffice verification remain open. The project owner must approve the architecture before application implementation begins.
+
 ## Questions to answer
 
 1. Which existing library or tool repairs the relevant defects accurately?
@@ -23,14 +29,15 @@ Links and initial notes are in [COMPETITOR_REVIEW.md](COMPETITOR_REVIEW.md).
 
 Create a fully synthetic DOCX with:
 
-- Arabic paragraph with English terms such as `Python`, `API`, and `PostgreSQL`.
+- Arabic paragraph with English terms such as Python, API, and PostgreSQL.
 - English acronym at the beginning and end of an Arabic paragraph.
 - Version strings, percentages, phone-like digit sequences, URLs, email addresses, parentheses, and brackets.
 - Mixed-direction heading and list items.
-- A table whose intended first column and reading order are explicitly documented.
-- Header and footer content.
+- Tables with explicitly documented intended direction, including Arabic-containing RTL and LTR examples.
+- Header and footer content, including tables.
 - At least one embedded image and one hyperlink.
 - One example with explicit BiDi control characters that should not be deleted automatically.
+- Custom styles, style inheritance, multilevel numbering, and PAGE fields.
 
 Record the input file hash and retain the original fixture unchanged.
 
