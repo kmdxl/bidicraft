@@ -60,7 +60,7 @@ The spike is complete only when it produces:
 
 - A recorded exact upstream commit and a same-fixture runtime comparison of at least two candidates.
 
-- A comparison table of candidates and supported cases.
+- A comparison table of candidates and supported cases (see [CANDIDATE_COMPARISON.md](CANDIDATE_COMPARISON.md)).
 - Before/after rendered samples.
 - A package-preservation report.
 - A list of cases repaired automatically, reported only, or unsupported.
