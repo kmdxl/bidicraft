@@ -96,7 +96,13 @@ The following filenames are proposed; create them only when the corresponding ad
 
 Keep renderer-dependent tests separate from ordinary pytest tests so CI does not imply that Microsoft Word is installed.
 
-## 6. Minimum exit criteria before implementation approval
+## 6. Alternative candidate comparison
+
+A source-level review has been recorded in [CANDIDATE_COMPARISON.md](CANDIDATE_COMPARISON.md). Complete its local test before selecting a final engine. In particular, verify the candidate's automatic removal of explicit BiDi controls on a synthetic fixture and compare package preservation, idempotence, fields, relationships, styles, table intent, and Word rendering against the pinned Arabic Office Skills revision.
+
+Never use a user document for this experiment. Keep the original synthetic fixture unchanged and write each candidate's output to a separate path.
+
+## 7. Minimum exit criteria before implementation approval
 
 - [ ] Record exact tested Arabic Office Skills commit.
 - [ ] Run at least one alternative candidate on the same fixtures.
