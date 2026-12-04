@@ -27,7 +27,7 @@ This is not simply a right-alignment problem. DOCX files contain separate paragr
 
 BidiCraft is being designed around a careful workflow:
 
-1. **Open** an existing Word document (`.docx`).
+1. **Open** an existing Word document (.docx).
 2. **Inspect** supported RTL, BiDi, and Arabic-typography properties.
 3. **Explain** detected issues in language a non-technical user can understand.
 4. **Repair** only changes considered safe, writing to a separate copy.
@@ -51,18 +51,21 @@ These are product boundaries for planning. The detailed repair rules and impleme
 
 ## Project status
 
-**Pre-development / planning.** This repository currently contains planning, scope, competitor-review, and quality-assurance documents. The application and repair engine have not been implemented.
+**Pre-development / technical validation.** The application and repair engine have not been implemented. A focused synthetic DOCX spike has been exercised in Microsoft Word 2021 against Arabic Office Skills. Its evidence, limitations, and a conditional adapter proposal are now documented. This is not a final dependency or architecture approval.
 
-The immediate engineering task is a focused technical spike: test existing DOCX repair approaches against synthetic mixed Arabic-English documents, inspect what they change, and compare rendered output. We will decide what to reuse or build only after reviewing the evidence.
+The next gates are to record the exact local library checkout, compare another candidate on the same fixtures, complete package/media preservation and idempotence checks, and verify output through a second renderer. Application implementation remains blocked on those checks and owner approval.
 
 ## Documentation
 
 - [Project brief](docs/PROJECT_BRIEF.md) — purpose, users, and product principles.
 - [MVP scope](docs/MVP_SCOPE.md) — proposed first-release capabilities and exclusions.
 - [Competitor review](docs/COMPETITOR_REVIEW.md) — existing tools and the gap hypothesis.
-- [Technical spike](docs/TECHNICAL_SPIKE.md) — experiments required before choosing the implementation.
+- [Technical spike plan](docs/TECHNICAL_SPIKE.md) — experiments required before choosing the implementation.
+- [Technical spike results](docs/TECHNICAL_SPIKE_RESULTS.md) — observed behavior, limitations, and conditional recommendation.
+- [Integration design](docs/INTEGRATION_DESIGN.md) — proposed adapter boundary and table-intent policy.
+- [Regression test plan](docs/REGRESSION_TEST_PLAN.md) — required fixture matrix and test exit criteria.
 - [Quality strategy](docs/QA_STRATEGY.md) — test layers and verification language.
-- [Roadmap](docs/ROADMAP.md) — planned engineering sequence.
+- [Roadmap](docs/ROADMAP.md) — planned engineering sequence and current progress.
 - [Open decisions](docs/OPEN_DECISIONS.md) — decisions awaiting technical review or owner approval.
 
 ## Principles
@@ -80,4 +83,4 @@ The project is in planning. See [CONTRIBUTING.md](CONTRIBUTING.md) before propos
 
 ## License
 
-A project license has **not** been selected yet. Until an approved `LICENSE` file is added, do not assume the repository grants permission to reuse its contents. Third-party tools referenced in the documentation remain under their own licenses.
+A project license has **not** been selected yet. Until an approved LICENSE file is added, do not assume the repository grants permission to reuse its contents. Third-party tools referenced in the documentation remain under their own licenses.
