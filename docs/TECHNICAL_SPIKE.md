@@ -2,6 +2,12 @@
 
 **Purpose:** Retire the largest technical risks before selecting the implementation architecture. This is an experiment plan, not an implementation commitment.
 
+## Current evidence snapshot — 2026-12-04
+
+A focused local spike has exercised Arabic Office Skills on synthetic DOCX cases in Microsoft Word 2021. The recorded outcomes and limitations are in [TECHNICAL_SPIKE_RESULTS.md](TECHNICAL_SPIKE_RESULTS.md). A proposed adapter boundary is in [INTEGRATION_DESIGN.md](INTEGRATION_DESIGN.md), and follow-up automation is specified in [REGRESSION_TEST_PLAN.md](REGRESSION_TEST_PLAN.md).
+
+The current recommendation is conditional: use Arabic Office Skills at local tested commit e39889978ee084d8aaff80aa1265766eb1ce0d51 as a candidate for tested paragraph/run/style repair with tables=False, while BidiCraft owns explicit table intent and package-preservation checks. A source-level review of Arabic RTL Fixer AI Skill is recorded, but its same-fixture runtime comparison remains open. Complete package/media preservation, integrated idempotence, and LibreOffice verification also remain open. The project owner must approve the architecture before application implementation begins.
+
 ## Questions to answer
 
 1. Which existing library or tool repairs the relevant defects accurately?
@@ -14,7 +20,7 @@
 ## Candidate approaches
 
 - **Arabic Office Skills:** Python-based DOCX audit, repair, and preview functionality. Inspect the current source, tests, license, dependencies, and behavior.
-- **Arabic RTL Fixer AI Skill:** Python standard-library DOCX audit and repair scripts. Inspect scope, preservation behavior, tests, and whether the CLI can be safely integrated.
+- **Arabic RTL Fixer AI Skill:** Python standard-library DOCX audit and repair scripts. Source-reviewed at 015b98f5434580ae439db5c30f1864b64085c872; compare its removal of BiDi controls, preservation behavior, tests, and CLI against the same fixture.
 - **Mirsam:** Rust-based diagnostics and repair with a shared document model. Treat as a technical reference; assess build and integration cost rather than assuming it is suitable as a dependency.
 
 Links and initial notes are in [COMPETITOR_REVIEW.md](COMPETITOR_REVIEW.md).
@@ -23,14 +29,15 @@ Links and initial notes are in [COMPETITOR_REVIEW.md](COMPETITOR_REVIEW.md).
 
 Create a fully synthetic DOCX with:
 
-- Arabic paragraph with English terms such as `Python`, `API`, and `PostgreSQL`.
+- Arabic paragraph with English terms such as Python, API, and PostgreSQL.
 - English acronym at the beginning and end of an Arabic paragraph.
 - Version strings, percentages, phone-like digit sequences, URLs, email addresses, parentheses, and brackets.
 - Mixed-direction heading and list items.
-- A table whose intended first column and reading order are explicitly documented.
-- Header and footer content.
+- Tables with explicitly documented intended direction, including Arabic-containing RTL and LTR examples.
+- Header and footer content, including tables.
 - At least one embedded image and one hyperlink.
 - One example with explicit BiDi control characters that should not be deleted automatically.
+- Custom styles, style inheritance, multilevel numbering, and PAGE fields.
 
 Record the input file hash and retain the original fixture unchanged.
 
@@ -51,7 +58,9 @@ Record the input file hash and retain the original fixture unchanged.
 
 The spike is complete only when it produces:
 
-- A comparison table of candidates and supported cases.
+- A recorded exact upstream commit and a same-fixture runtime comparison of at least two candidates.
+
+- A comparison table of candidates and supported cases (see [CANDIDATE_COMPARISON.md](CANDIDATE_COMPARISON.md)).
 - Before/after rendered samples.
 - A package-preservation report.
 - A list of cases repaired automatically, reported only, or unsupported.
