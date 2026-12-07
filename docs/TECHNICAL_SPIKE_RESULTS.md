@@ -83,9 +83,9 @@ The upstream implementation was inspected in addition to the local behavior.
 
 These findings match the observed spike behavior and define the adapter boundary.
 
-## Alternative candidate source review
+## Alternative candidate source findings
 
-A source-level comparison against [Arabic RTL Fixer AI Skill](https://github.com/ibadwi/arabic-rtl-fixer-ai-skill) was recorded at commit 015b98f5434580ae439db5c30f1864b64085c872. Its MIT license, standard-library implementation, typed JSON findings, separate-output behavior, and upstream media/idempotence tests are useful. However, the inspected repair helper removes listed BiDi controls, does not split mixed-script runs, does not normalize inherited styles or complex-script bold/italic/size slots, and does not set table or section direction. It has not yet been run locally against the same BidiCraft fixture. See [candidate comparison](CANDIDATE_COMPARISON.md).
+Source inspection of [Arabic RTL Fixer AI Skill](https://github.com/ibadwi/arabic-rtl-fixer-ai-skill) at commit 015b98f5434580ae439db5c30f1864b64085c872 identified useful design elements (MIT license, standard-library implementation, typed JSON findings, distinct-output behavior, and upstream media/idempotence tests) alongside functional limitations: the inspected repair helper removes listed BiDi controls, does not split mixed-script runs, does not normalize inherited styles or complex-script bold/italic/size slots, and does not set table or section direction. The candidate has since been run locally against the same BidiCraft synthetic integrated fixture; runtime evidence and the remaining scope limits are recorded below and in the [candidate comparison](CANDIDATE_COMPARISON.md).
 
 ## Alternative candidate runtime validation
 
