@@ -15,9 +15,9 @@ Progress notation: [x] complete based on recorded evidence; [~] partially comple
 
 - [x] Establish a synthetic baseline DOCX fixture generator in the repository.
 - [~] Expand synthetic cases: isolated and integrated Word 2021 cases have been exercised locally; promote them into reproducible checked-in regression fixtures.
-- [~] Compare candidate audit/repair libraries: Arabic Office Skills has been exercised; compare at least one alternative on the same fixtures.
-- [~] Check package preservation and idempotence: selected text, hyperlinks, fields, numbering, styles, and table contents were checked; full package/media comparison and integrated idempotence remain open.
-- [~] Render and inspect before/after output: owner-reported manual verification in Microsoft Word 2021 is recorded; Word build and LibreOffice comparison remain open.
+- [x] Run a same-fixture runtime comparison: Arabic RTL Fixer AI Skill passed 6/6 upstream tests, post-repair audit, structural checks, and owner-reported Word 2021 visual inspection on the integrated synthetic fixture. [~] Broader fixture-matrix comparison remains open.
+- [~] Check package preservation and idempotence: package entries, relationships, text, lists, fields, styles, and selected XML parts were compared for the alternative; the tested fixture had no media and integrated idempotence remains open.
+- [~] Render and inspect before/after output: both candidate outputs have owner-reported Word 2021 visual checks for their tested cases; exact Word build and LibreOffice comparison remain open.
 - [~] Review licenses, dependencies, and packaging implications: upstream Arabic Office Skills MIT license was verified; exact local checkout SHA and full dependency/license inventory remain open.
 - [x] Record a conditional adapter recommendation and follow-up plan for owner review.
 
