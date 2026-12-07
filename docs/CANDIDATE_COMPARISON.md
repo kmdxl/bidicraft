@@ -1,63 +1,95 @@
 # DOCX repair candidate comparison
 
-**Review date:** 2026-12-04  
-**Status:** Source-level comparison. Only Arabic Office Skills has been run locally in the recorded Word 2021 spike; Arabic RTL Fixer AI Skill is not yet runtime-tested against the same fixture.
+**Review date:** 2026-12-07  
+**Status:** Source review plus a local runtime comparison on the same synthetic integrated DOCX fixture. Both candidates have Word 2021 visual evidence on their tested outputs; broader edge-case gates remain open.
 
 ## Revisions reviewed
 
-| Candidate | Repository | Revision / file identity | License observed |
-|---|---|---|---|
-| Arabic Office Skills | https://github.com/asadeisa/arabic-office-skills | Local tested commit e39889978ee084d8aaff80aa1265766eb1ce0d51; DOCX script blob 9c9db241e01973da006d0fab846b30f1ca78130f | MIT at the tested commit |
-| Arabic RTL Fixer AI Skill | https://github.com/ibadwi/arabic-rtl-fixer-ai-skill | Commit 015b98f5434580ae439db5c30f1864b64085c872; DOCX script blob 503c780de1c0a99378dc3d83ea14b7fbe15a6b3f | MIT |
+| Candidate | Repository | Pinned revision | DOCX script blob | License observed |
+|---|---|---|---|---|
+| Arabic Office Skills | https://github.com/asadeisa/arabic-office-skills | `e39889978ee084d8aaff80aa1265766eb1ce0d51` | `9c9db241e01973da006d0fab846b30f1ca78130f` | MIT |
+| Arabic RTL Fixer AI Skill | https://github.com/ibadwi/arabic-rtl-fixer-ai-skill | `015b98f5434580ae439db5c30f1864b64085c872` | `503c780de1c0a99378dc3d83ea14b7fbe15a6b3f` | MIT |
 
-## Capability comparison from documentation and source inspection
+## Capability comparison
 
 | Capability | Arabic Office Skills | Arabic RTL Fixer AI Skill |
 |---|---|---|
-| DOCX audit | Yes; human-readable finding strings | Yes; typed issue objects and JSON output |
-| DOCX repair | Yes; fix_docx() | Yes; repair CLI/function |
-| Paragraph RTL | Yes | Yes |
-| Run RTL | Yes | Yes |
-| Arabic language metadata | Supported in the broader builder/style logic; confirm exact adapter behavior per fixture | Yes |
-| Complex-script font | Yes | Yes |
-| Complex-script bold/italic/size slots | Yes; observed in the spike | Not present in inspected repair implementation |
-| Style inheritance normalization | Yes; observed custom/inherited style tests | Not present in inspected repair implementation |
-| Mixed-script run splitting | Yes; observed in the spike | Not present in inspected repair implementation |
-| Section RTL | Yes; observed in the spike | Not present in inspected repair implementation |
-| Body table direction | Optional global flag; must be disabled and replaced with BidiCraft table-intent logic | Not implemented by the inspected DOCX helper |
-| Header/footer table direction | Needs BidiCraft-owned traversal | Not implemented by the inspected DOCX helper |
-| Header/footer paragraph XML parts | Tested by BidiCraft with the local library | Helper iterates all word/*.xml parts; runtime behavior not yet verified by BidiCraft |
-| Footnotes/endnotes | Must be verified in the local tested scope before support claims | Script iterates word/*.xml parts; runtime behavior not yet verified by BidiCraft |
-| BiDi controls | Must remain review-only when intent is ambiguous under BidiCraft policy | Audit reports controls, but repair removes listed controls from Arabic runs |
-| Binary package part preservation | Selected content/relationship checks performed; full hash comparison open | Test asserts a synthetic media part is unchanged; verify on real integrated fixture |
-| Idempotence | Not yet tested for complete BidiCraft adapter | Upstream unit test checks second repair changes no XML parts |
-| Preview renderer | Builder preview through Word/LibreOffice is documented upstream; BidiCraft's output still requires its own target-app check | Documentation requires rendered QA; no integrated BidiCraft preview path validated |
-| Tests | Upstream test suite exists; BidiCraft has not run it in this spike | Standard-library unittest suite and CI documented; BidiCraft has not run it in this spike |
+| Audit model | Human-readable finding strings | Typed issue objects and JSON output |
+| Local upstream tests run by BidiCraft owner | Not recorded as part of this comparison | 6 passed (3 DOCX, 3 PPTX) |
+| Paragraph/run RTL repair | Tested in isolated and integrated cases | Runtime-tested on the shared integrated fixture |
+| Arabic language metadata and complex-script font | Tested | Runtime-tested on the shared integrated fixture |
+| Mixed-script run splitting | Tested | Not implemented in inspected DOCX helper |
+| Complex-script bold/italic/size slots | Tested | Not present in inspected repair implementation |
+| Style inheritance normalization | Tested | Not present in inspected repair implementation |
+| Section RTL | Tested | Not implemented in inspected repair implementation |
+| Body table direction | Optional broad switch; BidiCraft must disable it and use explicit table intent | Not implemented by inspected helper; runtime comparison left table flags unchanged |
+| Header/footer table direction | Needs BidiCraft-owned traversal | Not implemented by inspected helper |
+| Header/footer paragraph parts | Runtime-tested in the Arabic Office Skills spike | Runtime-tested across header/footer XML parts in the shared fixture |
+| BiDi controls | BidiCraft must retain ambiguous controls for review | Audit reports them; repair removes listed controls from Arabic runs |
+| Typed diagnostics | Requires BidiCraft normalization layer | Useful typed JSON model |
+| Package/output safety | Selected preservation checks; broader package gate remains | Distinct output path; shared-fixture package-entry and relationship checks passed |
+| Media preservation | Integrated image-containing adapter test remains open | Upstream test covers a synthetic media part; shared integrated fixture had no media, so local integrated media preservation remains unverified |
+| Idempotence | Complete integrated pipeline remains untested | Upstream unit test checks idempotence; BidiCraft's integrated fixture has not been run twice |
+| Preview/renderer | Word 2021 verified for tested spike cases; LibreOffice open | Word 2021 verified for the shared repaired output; LibreOffice open |
 
-## Important policy distinction: explicit BiDi controls
+## Shared-fixture runtime evidence for Arabic RTL Fixer AI Skill
 
-BidiCraft's current product policy is to detect ambiguous explicit Unicode BiDi controls and avoid deleting them automatically.
+The candidate was checked out at the pinned revision above. The original upstream unit suite passed **6/6 tests**.
 
-Arabic RTL Fixer AI Skill's inspected repair_xml() removes every character in its BIDI_CONTROLS set from runs inside Arabic paragraphs. Its audit does report controls before repair, but its repair path removes them.
+The same synthetic input was used for audit and repair:
+- Input: `C:\bidicraft-spike\integrated_test_preflight.docx`
+- Output: `C:\bidicraft-spike\integrated_test_alternative_fixed.docx`
 
-That is not a drop-in behavior for BidiCraft. If this candidate is tested, use only a synthetic file and record the exact control-character changes. Do not run it on user documents or treat its repair as acceptable under BidiCraft's current policy without an explicit decision.
+| Measurement | Before repair | After repair |
+|---|---:|---:|
+| Candidate audit errors | 38 | 0 |
+| Candidate audit warnings | 114 | 0 |
+| Candidate audit notices | 0 | 0 |
+| XML parts inspected by candidate audit | — | 20 |
+| Arabic paragraphs reported | — | 38 |
+| Mixed paragraphs reported | — | 25 |
+| Package ZIP integrity | OK | OK |
+| Package entry names | Same | Same |
+| Changed package parts | — | 13 XML parts (document, six headers, six footers) |
+| Relationship changes | — | 0 |
+| Text differences after excluding the candidate control set | — | 0 |
+| Numbering definitions | 10 num / 10 abstractNum | 10 num / 10 abstractNum |
+| PAGE instructions | 6 | 6 |
+| Hyperlinks | 1 | 1 |
+| Sections / paragraphs | 2 / 51 | 2 / 51 |
+
+Additionally, the comparison found the same 21 numPr, 19 numId, and 9 ilvl elements before and after. Bold, italic, underline, and size counts were unchanged; rPr and rFonts each increased by 38. The owner reported that the repaired output passed visual inspection in Microsoft Word 2021, including mixed Arabic/English text, the intended RTL and LTR tables, multilevel lists, headers/footers, page numbers, hyperlink, sections, and formatting.
+
+### What this run does not prove
+
+- The fixture contained no listed BiDi control characters before repair (zero before and after). Therefore it did not test the candidate's control-deletion behavior.
+- The fixture contained no media entries. Matching media lists and hashes are not evidence of media preservation when both lists are empty.
+- Table `w:bidiVisual` values were not changed. The successful Word rendering is evidence for this fixture only; the candidate does not provide table-intent handling.
+- Integrated idempotence was not tested.
+- Word build number was not recorded; LibreOffice verification remains open.
+
+## Important Bidi-control policy distinction
+
+BidiCraft's current policy is to detect ambiguous explicit Unicode BiDi controls and avoid deleting them automatically.
+
+The inspected `repair_xml()` implementation removes every character in its `BIDI_CONTROLS` set from runs inside Arabic paragraphs. Its audit reports controls before repair, but its repair path removes them. This is not a drop-in behavior for BidiCraft.
+
+The shared fixture had no such controls, so the local runtime run neither weakens nor resolves this policy conflict. A dedicated synthetic control fixture is required before any integration decision.
 
 ## Preliminary assessment
 
-Arabic Office Skills is the stronger functional fit for the specific BidiCraft cases already exercised: mixed-run splitting, style inheritance, complex-script formatting, and section RTL. Its known table handling/audit limitations can be bounded by a BidiCraft-owned intent-aware table layer.
+Arabic Office Skills remains the broader functional fit for the tested BidiCraft cases: mixed-run splitting, style inheritance, complex-script formatting, and section handling. Its table behavior must remain behind an explicit BidiCraft table-intent layer.
 
-Arabic RTL Fixer AI Skill offers a notably clean JSON diagnostic model, standard-library dependency footprint, explicit new-output policy, tests for media preservation, and idempotence. However, the inspected DOCX repair helper is narrower in formatting coverage and conflicts with the current BiDi-control preservation policy.
+Arabic RTL Fixer AI Skill is no longer merely source-reviewed: it passed its original tests, corrected the shared integrated fixture's audited RTL metadata, preserved the measured package/text/relationships/list/field structures, and passed the owner's Word 2021 visual inspection. It is narrower in formatting coverage and its automatic BiDi-control deletion conflicts with BidiCraft's policy.
 
-This assessment is **not a final runtime comparison**. The alternative still must be run on the same synthetic input and its output inspected. Its standard-library implementation may still be useful as a reference for typed findings, safe output handling, package copying, and idempotence tests, even if it is not selected as the primary repair engine.
+**Current recommendation:** continue the Arabic Office Skills adapter proposal as the broader candidate; retain the alternative as a tested comparison and possible reference for typed diagnostics, strict JSON audit output, distinct-output safety, and package-copying patterns. Do not select either dependency unconditionally until the remaining preservation and edge-case gates pass and the owner approves the architecture.
 
-## Required next experiment
+## Required next experiments
 
-1. Clone Arabic RTL Fixer AI Skill at commit 015b98f5434580ae439db5c30f1864b64085c872.
-2. Run its standard-library tests.
-3. Run its audit on a copy of BidiCraft's synthetic integrated fixture.
-4. Repair to a distinct output file only; never overwrite the source.
-5. Compare the original, repaired output, media bytes, hyperlinks, PAGE fields, styles, numbering, table flags, section properties, and explicit BiDi control inventory.
-6. Open the output in Word 2021 and record visual behavior.
-7. Record all differences; do not remove explicit controls from BidiCraft's test corpus.
-
-Keep this candidate comparison marked source-reviewed until these steps are completed.
+1. Add a dedicated synthetic DOCX fixture with explicit BiDi controls; assert that BidiCraft reports and preserves them unless an explicit safe action is approved.
+2. Add embedded synthetic media to the shared integrated fixture and compare names and SHA-256 hashes after both repairs.
+3. Run each complete adapter pipeline twice and assert idempotence.
+4. Exercise both candidates across the broader regression fixture matrix, including unsupported/ambiguous cases.
+5. Record exact Microsoft Word build information and test a second renderer (LibreOffice).
+6. Complete the runtime/build dependency and license inventory.
+7. Keep table intent explicit: confirmed RTL, confirmed LTR, preserve existing, or unknown/review-required.
